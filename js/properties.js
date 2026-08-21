@@ -400,10 +400,18 @@ const Properties = (() => {
     });
   }
 
+  function showMulti(count) {
+    _currentEl = null;
+    _currentCn = null;
+    clearTimeout(_debounceTimer);
+    const pane = document.getElementById('properties-content');
+    pane.innerHTML = `<div class="no-selection">${count} elements selected<br><span style="font-size:10px;color:var(--text-muted)">Drag to move · Delete to remove · Ctrl+click to deselect</span></div>`;
+  }
+
   /* ── HTML helpers ───────────────────────────────────────── */
   function _esc(s) {
     return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
 
-  return { init, show, clear };
+  return { init, show, showMulti, clear };
 })();

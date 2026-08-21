@@ -161,17 +161,38 @@ const Exporter = (() => {
   }
 
   function _svgLifeline(el, allConns) {
-    const cx = el.x + el.width / 2;
-    const BOX_Y = 40;
-    const BOX_H = 40;
-    const h  = SeqDiagram.getHeight(el, allConns);
-    const W  = el.width;
+    const cx      = el.x + el.width / 2;
+    const BOX_Y   = SeqDiagram.BOX_Y;
+    const BOX_H   = SeqDiagram.BOX_H;
+    const ACTOR_H = SeqDiagram.ACTOR_H;
+    const h       = SeqDiagram.getHeight(el, allConns);
+    const W       = el.width;
+    const d       = el.data ? JSON.parse(el.data) : {};
+    const isActor = !!d.isActor;
     let s = '';
-    s += `<rect x="${el.x}" y="${BOX_Y}" width="${W}" height="${BOX_H}" rx="4" fill="#3a1f5c"/>`;
-    s += `<rect x="${el.x}" y="${BOX_Y}" width="${W}" height="3" fill="#6230a0"/>`;
-    s += `<text x="${cx}" y="${BOX_Y + BOX_H/2}" text-anchor="middle" dominant-baseline="middle" fill="#e8d8ff" font-size="12" font-weight="bold">${_esc(el.name)}</text>`;
-    s += `<rect x="${el.x}" y="${BOX_Y}" width="${W}" height="${BOX_H}" rx="4" fill="none" stroke="#5a3080" stroke-width="1"/>`;
-    s += `<line x1="${cx}" y1="${BOX_Y+BOX_H}" x2="${cx}" y2="${BOX_Y+h}" stroke="#4a3a6a" stroke-width="1.5" stroke-dasharray="5,5"/>`;
+
+    if (isActor) {
+      // Stick figure — same proportions as canvas renderer
+      const R = 12, BODY = 22, ARMY = 10, ARMW = 16, LEGH = 15, LEGW = 13;
+      const headCY  = BOX_Y + R;
+      const bodyTop = BOX_Y + R * 2;
+      const bodyBot = bodyTop + BODY;
+      const feetY   = bodyBot + LEGH;
+      const stroke  = '#9060d0';
+      s += `<circle cx="${cx}" cy="${headCY}" r="${R}" fill="#3a1f5c" stroke="${stroke}" stroke-width="1.8"/>`;
+      s += `<line x1="${cx}" y1="${bodyTop}" x2="${cx}" y2="${bodyBot}" stroke="${stroke}" stroke-width="1.8" stroke-linecap="round"/>`;
+      s += `<line x1="${cx-ARMW}" y1="${bodyTop+ARMY}" x2="${cx+ARMW}" y2="${bodyTop+ARMY}" stroke="${stroke}" stroke-width="1.8" stroke-linecap="round"/>`;
+      s += `<line x1="${cx}" y1="${bodyBot}" x2="${cx-LEGW}" y2="${feetY}" stroke="${stroke}" stroke-width="1.8" stroke-linecap="round"/>`;
+      s += `<line x1="${cx}" y1="${bodyBot}" x2="${cx+LEGW}" y2="${feetY}" stroke="${stroke}" stroke-width="1.8" stroke-linecap="round"/>`;
+      s += `<text x="${cx}" y="${feetY+4}" text-anchor="middle" dominant-baseline="hanging" fill="#e8d8ff" font-size="12" font-weight="bold">${_esc(el.name)}</text>`;
+      s += `<line x1="${cx}" y1="${BOX_Y+ACTOR_H}" x2="${cx}" y2="${BOX_Y+h}" stroke="#4a3a6a" stroke-width="1.5" stroke-dasharray="5,5"/>`;
+    } else {
+      s += `<rect x="${el.x}" y="${BOX_Y}" width="${W}" height="${BOX_H}" rx="4" fill="#3a1f5c"/>`;
+      s += `<rect x="${el.x}" y="${BOX_Y}" width="${W}" height="3" fill="#6230a0"/>`;
+      s += `<text x="${cx}" y="${BOX_Y+BOX_H/2}" text-anchor="middle" dominant-baseline="middle" fill="#e8d8ff" font-size="12" font-weight="bold">${_esc(el.name)}</text>`;
+      s += `<rect x="${el.x}" y="${BOX_Y}" width="${W}" height="${BOX_H}" rx="4" fill="none" stroke="#5a3080" stroke-width="1"/>`;
+      s += `<line x1="${cx}" y1="${BOX_Y+BOX_H}" x2="${cx}" y2="${BOX_Y+h}" stroke="#4a3a6a" stroke-width="1.5" stroke-dasharray="5,5"/>`;
+    }
     return s;
   }
 

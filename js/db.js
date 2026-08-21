@@ -198,6 +198,10 @@ const DB = (() => {
     return query('SELECT * FROM elements WHERE diagram_id=? ORDER BY id ASC', [diagramId]);
   }
 
+  function getElement(id) {
+    return query('SELECT * FROM elements WHERE id=?', [id])[0] || null;
+  }
+
   function updateElement(id, fields) {
     const keys = Object.keys(fields);
     if (!keys.length) return;
@@ -227,6 +231,10 @@ const DB = (() => {
     return query('SELECT * FROM connections WHERE diagram_id=? ORDER BY id ASC', [diagramId]);
   }
 
+  function getConnection(id) {
+    return query('SELECT * FROM connections WHERE id=?', [id])[0] || null;
+  }
+
   function updateConnection(id, fields) {
     const keys = Object.keys(fields);
     if (!keys.length) return;
@@ -246,7 +254,7 @@ const DB = (() => {
     init, persist, exportFile, importFile,
     createProject, getProjects, updateProject, deleteProject,
     createDiagram, getDiagrams, getDiagram, updateDiagram, deleteDiagram,
-    createElement, getElements, updateElement, deleteElement,
-    createConnection, getConnections, updateConnection, deleteConnection
+    createElement, getElements, getElement, updateElement, deleteElement,
+    createConnection, getConnections, getConnection, updateConnection, deleteConnection
   };
 })();

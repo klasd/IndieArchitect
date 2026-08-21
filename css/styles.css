@@ -108,6 +108,7 @@ body { background: var(--bg-app); color: var(--text-primary); }
 .tool-btn:hover { background: var(--bg-item-hover); color: var(--text-primary); border-color: var(--border-light); }
 .tool-btn.active { background: var(--bg-item-sel); color: var(--accent-cyan); border-color: var(--accent); }
 .tool-btn.icon-only { padding: 4px 8px; }
+.tool-btn:disabled { opacity: 0.35; cursor: not-allowed; pointer-events: none; }
 .tool-btn svg { flex-shrink: 0; }
 
 /* ─── Add-element dropdown ───────────────────────────────────── */
@@ -624,4 +625,6 @@ body { background: var(--bg-app); color: var(--text-primary); }
 #main-canvas.cursor-grabbing { cursor: grabbing; }
 #main-canvas.cursor-crosshair { cursor: crosshair; }
 #main-canvas.cursor-pointer { cursor: pointer; }
+#main-canvas.cursor-move { cursor: move; }
+#main-canvas.cursor-ew-resize { cursor: ew-resize; }
 #main-canvas.cursor-move { cursor: move; }
